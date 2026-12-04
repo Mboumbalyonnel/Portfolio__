@@ -1,0 +1,2 @@
+ADMIN_PASSWORD=choisir-un-mot-de-passe
+SESSION_SECRET=une-longue-chaine-aleatoire

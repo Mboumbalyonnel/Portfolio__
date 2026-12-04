@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-lyonnel",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-lyonnel" }
+  ],
+  // Base de données des projets
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-lyonnel",
+      "database_id": "896424a6-133c-4735-937a-b057b927905d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Images des projets, logos et CV (Workers KV : gratuit sans carte bancaire, 25 Mo max par fichier)
+  "kv_namespaces": [
+    { "binding": "FICHIERS", "id": "0d31c458350546c69276def5b661780a" }
+  ],
+  "observability": { "enabled": true }
+}

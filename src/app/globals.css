@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-principale), system-ui, sans-serif;
+}
+
+/* Palette du site public : clair, sobre, un seul accent bleu profond */
+@theme {
+  --color-fond: #f6f5f1;
+  --color-encre: #0e1726;
+  --color-gris: #5a6272;
+  --color-filet: #e4e1d9;
+  --color-accent: #1f4fd1;
+  --color-accent-doux: #e9eefb;
+}
+
+body {
+  background: #f6f5f1;
+  color: #0e1726;
+  font-family: var(--font-sans);
+}
+
+/* Trame de points discrète (fond de graphique) */
+@utility trame-points {
+  background-image: radial-gradient(rgba(14, 23, 38, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Quadrillage (ancien thème, encore utilisé sur la carte sans image de l'admin) */
+@utility grille-fond {
+  background-image:
+    linear-gradient(rgba(31, 79, 209, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 79, 209, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Admin */
+@utility champ {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.6rem 0.8rem;
+  color: white;
+  outline: none;
+  &:focus {
+    border-color: #67e8f9;
+  }
+  & option {
+    color: #071631;
+  }
+}
+
+@utility bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #22d3ee;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #071631;
+  cursor: pointer;
+  &:hover {
+    background: #67e8f9;
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility bouton-secondaire {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: white;
+  &:hover {
+    border-color: #67e8f9;
+    color: #a5f3fc;
+  }
+}
+
+@utility bouton-danger {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(248 113 113 / 0.4);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #fca5a5;
+  cursor: pointer;
+  &:hover {
+    background: rgb(248 113 113 / 0.1);
+  }
+}
