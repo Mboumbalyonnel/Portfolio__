@@ -17,6 +17,51 @@ function rafraichir() {
   revalidatePath("/admin/parcours");
 }
 
+// ---------- Expériences ----------
+
+export async function enregistrerExperience(form: FormData) {
+  await garde();
+  const id = Number(form.get("id") ?? 0);
+  const v = [
+    texte(form, "poste"),
+    texte(form, "poste_en"),
+    texte(form, "entreprise"),
+    texte(form, "lieu"),
+    texte(form, "type"),
+    texte(form, "type_en"),
+    texte(form, "periode"),
+    texte(form, "periode_en"),
+    texte(form, "points"),
+    texte(form, "points_en"),
+    texte(form, "outils"),
+    Number(form.get("ordre") ?? 0) || 0,
+  ];
+  if (!v[0]) return;
+  const db = env().DB;
+  if (id) {
+    await db
+      .prepare(
+        "UPDATE experiences SET poste=?, poste_en=?, entreprise=?, lieu=?, type=?, type_en=?, periode=?, periode_en=?, points=?, points_en=?, outils=?, ordre=? WHERE id=?",
+      )
+      .bind(...v, id)
+      .run();
+  } else {
+    await db
+      .prepare(
+        "INSERT INTO experiences (poste, poste_en, entreprise, lieu, type, type_en, periode, periode_en, points, points_en, outils, ordre) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .bind(...v)
+      .run();
+  }
+  rafraichir();
+}
+
+export async function supprimerExperience(form: FormData) {
+  await garde();
+  await env().DB.prepare("DELETE FROM experiences WHERE id = ?").bind(Number(form.get("id"))).run();
+  rafraichir();
+}
+
 // ---------- Formation ----------
 
 export async function enregistrerFormation(form: FormData) {

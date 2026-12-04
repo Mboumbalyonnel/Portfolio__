@@ -9,7 +9,15 @@ import {
   LogoLinkedin,
 } from "@/components/logos";
 import { CONTACT, TEXTES, type Langue } from "@/lib/profil";
-import { listerCertifications, listerCompetences, listerFormations, listerOutils } from "@/lib/parcours";
+import {
+  lignes,
+  listerCertifications,
+  listerCompetences,
+  listerExperiences,
+  listerFormations,
+  listerOutils,
+  virgules,
+} from "@/lib/parcours";
 import { listerProjets, urlFichier, type Projet } from "@/lib/projets";
 
 function Reseaux({ sombre = false }: { sombre?: boolean }) {
@@ -110,8 +118,9 @@ function GroupeProjets({
 
 export default async function Portfolio({ langue }: { langue: Langue }) {
   const t = TEXTES[langue];
-  const [projets, formations, certifications, outils, competences] = await Promise.all([
+  const [projets, experiences, formations, certifications, outils, competences] = await Promise.all([
     listerProjets(),
+    listerExperiences(),
     listerFormations(),
     listerCertifications(),
     listerOutils(),
@@ -278,36 +287,49 @@ export default async function Portfolio({ langue }: { langue: Langue }) {
             <div>
               <h3 className="mb-6 text-sm font-semibold text-gris">{t.experiences}</h3>
               <ol className="space-y-5">
-                {t.experiencesListe.map((e) => (
-                  <li key={e.entreprise} className="rounded-2xl border border-filet bg-white p-5 sm:p-6">
-                    <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between">
-                      <div>
-                        <h4 className="text-lg font-bold text-encre">{e.poste}</h4>
-                        <p className="text-sm text-gris">
-                          <span className="font-semibold text-accent">{e.entreprise}</span> · {e.lieu} · {e.type}
-                        </p>
+                {experiences.map((e) => {
+                  const points = lignes((en && e.points_en) || e.points);
+                  const outilsExp = virgules(e.outils);
+                  const details = [e.lieu, (en && e.type_en) || e.type].filter(Boolean);
+                  return (
+                    <li key={e.id} className="rounded-2xl border border-filet bg-white p-5 sm:p-6">
+                      <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between">
+                        <div>
+                          <h4 className="text-lg font-bold text-encre">{(en && e.poste_en) || e.poste}</h4>
+                          <p className="text-sm text-gris">
+                            {e.entreprise && <span className="font-semibold text-accent">{e.entreprise}</span>}
+                            {e.entreprise && details.length > 0 && " · "}
+                            {details.join(" · ")}
+                          </p>
+                        </div>
+                        {(e.periode || e.periode_en) && (
+                          <span className="rounded-md bg-fond px-2.5 py-1 text-xs font-semibold text-gris">
+                            {(en && e.periode_en) || e.periode}
+                          </span>
+                        )}
                       </div>
-                      <span className="rounded-md bg-fond px-2.5 py-1 text-xs font-semibold text-gris">{e.periode}</span>
-                    </div>
-                    <ul className="mt-4 space-y-1.5 text-sm text-gris">
-                      {e.points.map((p) => (
-                        <li key={p} className="flex gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                    {e.outils.length > 0 && (
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {e.outils.map((o) => (
-                          <li key={o} className="rounded-md bg-accent-doux px-2.5 py-1 text-xs font-semibold text-accent">
-                            {o}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
+                      {points.length > 0 && (
+                        <ul className="mt-4 space-y-1.5 text-sm text-gris">
+                          {points.map((p) => (
+                            <li key={p} className="flex gap-2.5">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                              {p}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {outilsExp.length > 0 && (
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {outilsExp.map((o) => (
+                            <li key={o} className="rounded-md bg-accent-doux px-2.5 py-1 text-xs font-semibold text-accent">
+                              {o}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             </div>
 

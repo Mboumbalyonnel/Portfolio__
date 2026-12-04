@@ -50,34 +50,6 @@ const fr = {
   texteContact: "Un poste ou un projet data ? Écrivez-moi, je réponds rapidement.",
   droits: "Tous droits réservés.",
   autreLangue: { code: "EN", href: "/en", label: "English version" },
-  experiencesListe: [
-    {
-      poste: "AI & Software Engineer",
-      entreprise: "OrcaDeep",
-      lieu: "Tunis",
-      type: "Stage",
-      periode: "Oct. 2026 – Déc. 2026",
-      points: [
-        "Détection d'anomalies de facturation par analyse de données et IA.",
-        "Conception du traitement et de la structuration des données financières.",
-        "Interface web interactive en Next.js.",
-      ],
-      outils: ["Python", "scikit-learn", "FastAPI", "PostgreSQL", "Next.js"],
-    },
-    {
-      poste: "Data Analyst",
-      entreprise: "STB Bank",
-      lieu: "Tunis",
-      type: "Stage",
-      periode: "Févr. 2025 – Juin 2025",
-      points: [
-        "Collecte, nettoyage et traitement des données.",
-        "Analyse et modélisation des données ; tableaux de bord et reporting.",
-        "Modèles prédictifs par apprentissage automatique.",
-      ],
-      outils: ["Python", "Power BI"],
-    },
-  ],
 };
 
 const en: typeof fr = {
@@ -122,34 +94,6 @@ const en: typeof fr = {
   texteContact: "A role or a data project? Get in touch, I reply quickly.",
   droits: "All rights reserved.",
   autreLangue: { code: "FR", href: "/", label: "Version française" },
-  experiencesListe: [
-    {
-      poste: "AI & Software Engineer",
-      entreprise: "OrcaDeep",
-      lieu: "Tunis",
-      type: "Internship",
-      periode: "Oct. 2026 – Dec. 2026",
-      points: [
-        "Invoice anomaly detection using data analysis and AI.",
-        "Designed the processing and structuring of financial data.",
-        "Interactive web interface built with Next.js.",
-      ],
-      outils: ["Python", "scikit-learn", "FastAPI", "PostgreSQL", "Next.js"],
-    },
-    {
-      poste: "Data Analyst",
-      entreprise: "STB Bank",
-      lieu: "Tunis",
-      type: "Internship",
-      periode: "Feb. 2025 – Jun. 2025",
-      points: [
-        "Data collection, cleaning and processing.",
-        "Data analysis and modeling; dashboards and reporting.",
-        "Predictive models using machine learning.",
-      ],
-      outils: ["Python", "Power BI"],
-    },
-  ],
 };
 
 export const TEXTES = { fr, en };

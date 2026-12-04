@@ -20,7 +20,32 @@ export type Certification = {
   ordre: number;
 };
 
-export type Outil = { id: number; nom: string; logo: string; ordre: number };
+export type Experience = {
+  id: number;
+  poste: string;
+  poste_en: string;
+  entreprise: string;
+  lieu: string;
+  type: string;
+  type_en: string;
+  periode: string;
+  periode_en: string;
+  points: string;
+  points_en: string;
+  outils: string;
+  ordre: number;
+};
+
+export async function listerExperiences(): Promise<Experience[]> {
+  const { results } = await env().DB.prepare("SELECT * FROM experiences ORDER BY ordre ASC, id ASC").all<Experience>();
+  return results;
+}
+
+/** Découpe un texte multiligne ou une liste à virgules */
+export const lignes = (t: string) => t.split("\n").map((l) => l.trim()).filter(Boolean);
+export const virgules = (t: string) => t.split(",").map((l) => l.trim()).filter(Boolean);
+
+export type Outil ={ id: number; nom: string; logo: string; ordre: number };
 export type Competence = { id: number; nom: string; nom_en: string; ordre: number };
 
 export async function listerOutils(): Promise<Outil[]> {

@@ -21,7 +21,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
               Outils et compétences
             </Link>
             <Link href="/admin/parcours" className="text-slate-300 hover:text-cyan-300">
-              Formation et certifications
+              Expérience et formation
             </Link>
             <Link href="/" target="_blank" className="text-slate-300 hover:text-cyan-300">
               Voir le site
